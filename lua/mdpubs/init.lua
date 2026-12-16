@@ -152,6 +152,12 @@ function M.setup_keymaps()
 				buffer = args.buf,
 				desc = "MdPubs: open current note in browser",
 			})
+			vim.keymap.set("n", "<leader>mr", function()
+				M.refresh_current_note()
+			end, {
+				buffer = args.buf,
+				desc = "MdPubs: pull latest version into buffer",
+			})
 		end,
 	})
 end
@@ -341,7 +347,8 @@ end
 
 -- Refresh current note from API
 function M.refresh_current_note(version)
-	local filepath = vim.api.nvim_buf_get_name(0)
+	local bufnr = vim.api.nvim_get_current_buf()
+	local filepath = vim.api.nvim_buf_get_name(bufnr)
 	if not filepath or filepath == "" then
 		utils.notify("No file open", vim.log.levels.WARN)
 		return
@@ -366,11 +373,14 @@ function M.refresh_current_note(version)
 
 			vim.schedule(function()
 				-- Replace buffer content with content from the API
+				if not vim.api.nvim_buf_is_valid(bufnr) then
+					return
+				end
 				local lines = vim.split(api_content, "\n")
-				vim.api.nvim_buf_set_lines(0, 0, -1, false, lines)
+				vim.api.nvim_buf_set_lines(bufnr, 0, -1, false, lines)
 
 				-- Mark buffer as not modified
-				vim.api.nvim_buf_set_option(0, "modified", false)
+				vim.api.nvim_buf_set_option(bufnr, "modified", false)
 			end)
 
 			if version then

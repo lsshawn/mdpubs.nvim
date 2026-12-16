@@ -191,14 +191,12 @@ locally; resolution itself always happens server-side.)
 
 ### Recommended Keymaps
 
-`<leader>mo` (open the current note in the browser) is set automatically in
-markdown buffers. For the rest, add these keymaps to your Neovim config:
+`<leader>mo` (open the current note in the browser) and `<leader>mr` (pull the
+latest version into the buffer) are set automatically in markdown buffers. For the rest, add these keymaps to your Neovim config:
 
 ```lua
 -- Sync the current note to the cloud
 vim.keymap.set("n", "<leader>ns", ":MdPubsSync<CR>", { desc = "MdPubs: Sync note" })
--- Refresh the current note from the cloud
-vim.keymap.set("n", "<leader>nr", ":MdPubsRefresh<CR>", { desc = "MdPubs: Refresh note" })
 -- Delete the current note from the cloud
 vim.keymap.set("n", "<leader>nd", ":MdPubsDelete<CR>", { desc = "MdPubs: Delete note" })
 -- Check API connection status
